@@ -7,6 +7,11 @@ import whiteBeltSigma from './assets/certifications/white-belt-six-sigma.png.jfi
 import machineLearningMs from './assets/certifications/machine-learning-microsoft.png.jfif'
 import gestaoProjetos from './assets/certifications/gestao-projetos-bradesco.png.jfif'
 import linuxUnhatched from './assets/certifications/linux-unhatched-cisco.png'
+import streetwiseLogo from './assets/logos/logo-streetwise.png'
+import recicleAquiLogo from './assets/logos/logo-recicle-aqui.png'
+import academiTrackLogo from './assets/logos/academitrack-logo.png'
+import doeFoodLogo from './assets/logos/doefood-logo.png'
+import gatekeeperLogo from './assets/logos/gatekeeper-logo (1).png'
 
 function App() {
   const [selectedProject, setSelectedProject] = useState(null)
@@ -71,6 +76,7 @@ function App() {
     {
       semester: '1º Semestre',
       name: 'Streetwise',
+      logo: streetwiseLogo,
       description: 'Site institucional do estúdio Streetwise Tattoo, com foco em identidade visual, apresentação dos serviços e presença online.',
       technologies: ['HTML', 'CSS', 'JavaScript', 'Bootstrap'],
       contribution: 'Atuação em todas as etapas do projeto, do levantamento inicial à implementação visual, com ajustes de layout, tipografia, responsividade e refinamento de componentes.',
@@ -84,6 +90,8 @@ function App() {
     {
       semester: '2º Semestre',
       name: 'RecicleAqui V1',
+      logo: recicleAquiLogo,
+      logoClassName: 'scale-265 translate-y-8',
       description: 'Sistema web para gerenciamento de clientes, usuários e processos de reciclagem, com foco em operações e administração.',
       technologies: ['Node.js', 'Express', 'Express-Handlebars', 'Express-Session', 'Body-Parser', 'MySQL2', 'Sequelize', 'Nodemailer', 'Moment'],
       contribution: 'Participação em todas as etapas da solução, incluindo definição das rotas, estrutura das views, refinamentos de autenticação, ajustes na área administrativa e estabilização da base do projeto.',
@@ -95,6 +103,8 @@ function App() {
     {
       semester: '3º Semestre',
       name: 'AcademiTrack',
+      logo: academiTrackLogo,
+      logoClassName: 'scale-145',
       description: 'Aplicação acadêmica com API para autenticação, cadastro de alunos e relatórios, acompanhada de interface web para consulta e acompanhamento.',
       technologies: ['Node.js', 'Express', 'MongoDB', 'Mongoose', 'JWT', 'bcryptjs', 'React', 'React Router', 'Axios', 'Bootstrap', 'Jest'],
       contribution: 'Atuação no planejamento, estruturação da API, organização de modelos e rotas, além de apoio à interface web com foco em responsividade e acessibilidade.',
@@ -107,6 +117,7 @@ function App() {
     {
       semester: '4º Semestre',
       name: 'DoeFood',
+      logo: doeFoodLogo,
       description: 'Plataforma para conectar doadores e organizações no combate à insegurança alimentar, com backend e interface web modernos.',
       technologies: ['Node.js', 'Express', 'Firebase Cloud Firestore', 'Firebase Authentication', 'React', 'TypeScript', 'Vite', 'Axios', 'Styled Components'],
       contribution: 'Participação em todas as etapas do projeto, com refinamento da arquitetura, integração com Firebase, regras de autenticação, validações e evolução da experiência do usuário.',
@@ -119,6 +130,8 @@ function App() {
     {
       semester: '5º Semestre',
       name: 'RecicleAqui 2.0',
+      logo: recicleAquiLogo,
+      logoClassName: 'scale-265 translate-y-8',
       description: 'Evolução da plataforma com backend, app cliente e painel administrativo, cobrindo operação, usuários e histórico da solução.',
       technologies: ['Node.js', 'Express', 'Prisma', 'PostgreSQL', 'JWT', 'Bcrypt', 'Nodemailer', 'Helmet', 'Winston', 'React Native', 'Expo', 'TypeScript', 'React Router Dom', 'CSS Modules', 'Prettier'],
       contribution: 'Atuação em todas as etapas da evolução da plataforma, com ajustes na API, recursos do app cliente, painel administrativo e melhorias de operação, segurança e navegação.',
@@ -132,6 +145,7 @@ function App() {
     {
       semester: '6º Semestre',
       name: 'Gatekeeper',
+      logo: gatekeeperLogo,
       description: 'Projeto em fase inicial de desenvolvimento com Kotlin Multiplatform (KMP) e Firebase, voltado para integração entre múltiplas plataformas.',
       technologies: ['Kotlin', 'KMP', 'Firebase', 'Multiplatform'],
       contribution: 'Atuação na etapa inicial do projeto, com apoio na definição da arquitetura multiplataforma, organização da base técnica e integração inicial com Firebase.',
@@ -163,12 +177,10 @@ function App() {
 
   return (
     <div className="min-h-screen bg-[radial-gradient(circle_at_top,_#ffffff,_#f5f5f2_72%)] text-gray-900">
-      {/* Header */}
       <header className="border-b border-gray-200/80 bg-white/75 backdrop-blur-sm">
         <div className="mx-auto max-w-6xl px-4 py-14 md:py-16">
           <div className="rounded-[2rem] border border-gray-200/70 bg-white/80 p-6 shadow-[0_20px_60px_rgba(15,23,42,0.06)] md:p-10">
             <div className="grid gap-8 md:gap-12 md:grid-cols-[160px_1fr] lg:grid-cols-[200px_minmax(0,1fr)_300px] lg:items-center">
-              {/* Foto de perfil */}
               <div className="flex justify-center md:justify-start">
                 <img
                   src={caioPerfil}
@@ -177,7 +189,6 @@ function App() {
                 />
               </div>
 
-              {/* Dados pessoais */}
               <div className="text-center md:text-left">
                 <h1 className="mb-4 text-3xl font-semibold tracking-tight text-gray-900 whitespace-nowrap md:text-4xl lg:text-5xl">
                   Caio Cesar Silva Pena
@@ -275,7 +286,6 @@ function App() {
                 </div>
               </div>
 
-              {/* Resumo executivo */}
               <aside className="rounded-[1.75rem] border border-gray-200 bg-gray-50 p-6 text-center shadow-[0_10px_30px_rgba(15,23,42,0.04)] md:hidden lg:block lg:text-left">
                 <p className="mb-3 text-xs font-semibold uppercase tracking-[0.3em] text-gray-500">
                   Resumo profissional
@@ -299,7 +309,6 @@ function App() {
         </div>
       </header>
 
-      {/* Projetos */}
       <main className="mx-auto max-w-6xl px-4 py-16">
         <div className="mb-12 max-w-2xl">
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.3em] text-gray-500">
@@ -313,7 +322,6 @@ function App() {
           </p>
         </div>
 
-        {/* Grid de projetos */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {projects.map((project, idx) => (
             <ProjectCard
@@ -331,7 +339,6 @@ function App() {
         onClose={() => setSelectedProject(null)}
       />
 
-      {/* Formação Complementar */}
       <section className="mx-auto max-w-6xl px-4 py-16">
         <div className="mb-12 max-w-2xl">
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.3em] text-gray-500">
@@ -345,7 +352,6 @@ function App() {
           </p>
         </div>
 
-        {/* Badges */}
         <div className="mb-12">
           <h3 className="mb-6 text-sm font-semibold uppercase tracking-[0.3em] text-gray-600">
             Badges & Certificações Digitais
@@ -373,7 +379,6 @@ function App() {
           </div>
         </div>
 
-        {/* Certificados */}
         <div>
           <h3 className="mb-6 text-sm font-semibold uppercase tracking-[0.3em] text-gray-600">
             Certificados Profissionais
@@ -466,7 +471,6 @@ function App() {
         </div>
       )}
 
-      {/* Footer */}
       <footer className="bg-gray-100 border-t border-gray-200 mt-16">
         <div className="max-w-6xl mx-auto px-4 py-8 text-center text-gray-600 text-sm">
           <p>© 2026 Caio Cesar Silva Pena</p>
