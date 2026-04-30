@@ -318,7 +318,7 @@ function App() {
             Meus Projetos
           </h2>
           <p className="text-base leading-7 text-gray-600">
-            Confira os principais projetos que desenvolvei durante meu curso na FATEC
+            Confira os principais projetos que desenvolvi durante meu curso na FATEC
           </p>
         </div>
 
