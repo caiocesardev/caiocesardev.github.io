@@ -3,9 +3,68 @@ import ProjectCard from './components/ProjectCard'
 import ProjectModal from './components/ProjectModal'
 import './App.css'
 import caioPerfil from './assets/caioperfil.jpeg'
+import whiteBeltSigma from './assets/certifications/white-belt-six-sigma.png.jfif'
+import machineLearningMs from './assets/certifications/machine-learning-microsoft.png.jfif'
+import gestaoProjetos from './assets/certifications/gestao-projetos-bradesco.png.jfif'
+import linuxUnhatched from './assets/certifications/linux-unhatched-cisco.png'
 
 function App() {
   const [selectedProject, setSelectedProject] = useState(null)
+
+  const certifications = [
+    {
+      type: 'badge',
+      name: 'Google Cloud Computing Foundations Certificate',
+      issuer: 'Google Cloud',
+      date: '17 de nov. de 2025',
+      badgeUrl: 'https://images.credly.com/images/4dda8ae4-99ee-476c-bca3-6f0adbab42fe/image.png',
+      credentialUrl: 'https://www.credly.com/users/caio-cesar-pena/badges',
+    },
+    {
+      type: 'badge',
+      name: 'IBM Cloud Technical Advocate Concepts',
+      issuer: 'IBM',
+      date: '14 de out. de 2023',
+      badgeUrl: 'https://images.credly.com/images/6b74b8eb-c5af-43ec-bc8c-b144235806af/image.png',
+      credentialUrl: 'https://www.credly.com/users/caio-cesar-pena/badges',
+    },
+    {
+      type: 'badge',
+      name: 'IBM Cloud Technical Advocate Foundations',
+      issuer: 'IBM',
+      date: '14 de out. de 2023',
+      badgeUrl: 'https://images.credly.com/images/f81d7136-226c-4d74-8bb7-46be6b6e3c01/image.png',
+      credentialUrl: 'https://www.credly.com/users/caio-cesar-pena/badges',
+    },
+    {
+      type: 'certificate',
+      name: 'Formação White Belt Six Sigma',
+      issuer: 'RL&Associados',
+      date: 'março de 2025',
+      image: whiteBeltSigma,
+    },
+    {
+      type: 'certificate',
+      name: 'Criar modelos de machine learning',
+      issuer: 'Microsoft',
+      date: 'outubro de 2024',
+      image: machineLearningMs,
+    },
+    {
+      type: 'certificate',
+      name: 'Introdução a Gestão de Projetos',
+      issuer: 'Fundação Bradesco',
+      date: 'fevereiro de 2024',
+      image: gestaoProjetos,
+    },
+    {
+      type: 'certificate',
+      name: 'NDG Linux Unhatched',
+      issuer: 'Cisco Networking Academy',
+      date: 'outubro de 2023',
+      image: linuxUnhatched,
+    },
+  ]
 
   const projects = [
     {
@@ -269,6 +328,77 @@ function App() {
         isOpen={Boolean(selectedProject)}
         onClose={() => setSelectedProject(null)}
       />
+
+      {/* Formação Complementar */}
+      <section className="mx-auto max-w-6xl px-4 py-16">
+        <div className="mb-12 max-w-2xl">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.3em] text-gray-500">
+            Desenvolvimento contínuo
+          </p>
+          <h2 className="mb-3 text-3xl font-semibold tracking-tight text-gray-900 md:text-4xl">
+            Formação Complementar
+          </h2>
+          <p className="text-base leading-7 text-gray-600">
+            Certificações e qualificações complementares de produtores especializados
+          </p>
+        </div>
+
+        {/* Badges */}
+        <div className="mb-12">
+          <h3 className="mb-6 text-sm font-semibold uppercase tracking-[0.3em] text-gray-600">
+            Badges & Certificações Digitais
+          </h3>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+            {certifications
+              .filter((cert) => cert.type === 'badge')
+              .map((cert, idx) => (
+                <a
+                  key={idx}
+                  href={cert.credentialUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex flex-col items-center justify-center rounded-[1.5rem] border border-gray-200 bg-white p-4 transition-all hover:border-gray-300 hover:shadow-[0_12px_24px_rgba(15,23,42,0.08)]"
+                >
+                  <img
+                    src={cert.badgeUrl}
+                    alt={cert.name}
+                    className="h-24 w-24 object-contain transition-transform group-hover:scale-110"
+                  />
+                  <p className="mt-3 text-center text-xs font-semibold text-gray-700">{cert.issuer}</p>
+                  <p className="mt-1 text-center text-xs text-gray-500">{cert.date}</p>
+                </a>
+              ))}
+          </div>
+        </div>
+
+        {/* Certificados */}
+        <div>
+          <h3 className="mb-6 text-sm font-semibold uppercase tracking-[0.3em] text-gray-600">
+            Certificados Profissionais
+          </h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {certifications
+              .filter((cert) => cert.type === 'certificate')
+              .map((cert, idx) => (
+                <div
+                  key={idx}
+                  className="group flex flex-col items-center justify-center rounded-[1.5rem] border border-gray-200 bg-white p-4 transition-all hover:border-gray-300 hover:shadow-[0_12px_24px_rgba(15,23,42,0.08)]"
+                >
+                  <div className="relative mb-3 h-32 w-full overflow-hidden rounded-lg bg-gray-100">
+                    <img
+                      src={cert.image}
+                      alt={cert.name}
+                      className="h-full w-full object-cover transition-transform group-hover:scale-105"
+                    />
+                  </div>
+                  <p className="text-center text-xs font-semibold text-gray-900 leading-tight">{cert.name}</p>
+                  <p className="mt-2 text-center text-xs text-gray-600">{cert.issuer}</p>
+                  <p className="mt-1 text-center text-xs text-gray-500">{cert.date}</p>
+                </div>
+              ))}
+          </div>
+        </div>
+      </section>
 
       {/* Footer */}
       <footer className="bg-gray-100 border-t border-gray-200 mt-16">
