@@ -1,0 +1,228 @@
+import ProjectCard from './components/ProjectCard'
+import './App.css'
+import caioPerfil from './assets/caioperfil.jpeg'
+
+function App() {
+  const projects = [
+    {
+      semester: '1º Semestre',
+      name: 'Streetwise',
+      description: 'Projeto web com foco em interfaces responsivas. Aplicação que demonstra conhecimentos fundamentais em desenvolvimento web.',
+      technologies: ['HTML', 'CSS', 'JavaScript', 'Responsividade'],
+      image: 'https://placehold.co/400x250/f5f5f5/999999?text=Streetwise',
+      repositories: [
+        { label: 'Web', url: 'https://github.com/WebCrafters-ZL/streetwise-web' },
+        { label: 'CRUD', url: 'https://github.com/WebCrafters-ZL/streetwise-crud' },
+        { label: 'Java', url: 'https://github.com/WebCrafters-ZL/streetwise-java' },
+      ],
+    },
+    {
+      semester: '2º Semestre',
+      name: 'RecicleAqui V1',
+      description: 'Sistema de gestão de lixo eletrônico desenvolvido em Java. Aplicação desktop com banco de dados relacional.',
+      technologies: ['Java', 'Swing', 'MySQL', 'JDBC'],
+      image: 'https://placehold.co/400x250/f5f5f5/999999?text=RecicleAqui+V1',
+      repositories: [
+        { label: 'Repositório', url: 'https://github.com/WebCrafters-ZL/recicleaqui' },
+      ],
+    },
+    {
+      semester: '3º Semestre',
+      name: 'AcademiTrack',
+      description: 'Plataforma fullstack para monitoramento de treinos. Desenvolvida com Node.js no backend e React no frontend.',
+      technologies: ['Node.js', 'React', 'Express', 'MongoDB'],
+      image: 'https://placehold.co/400x250/f5f5f5/999999?text=AcademiTrack',
+      repositories: [
+        { label: 'Backend', url: 'https://github.com/WebCrafters-ZL/academitrack-back' },
+        { label: 'Frontend', url: 'https://github.com/WebCrafters-ZL/academitrack-front' },
+      ],
+    },
+    {
+      semester: '4º Semestre',
+      name: 'DoeFood',
+      description: 'Aplicativo mobile para doação de alimentos excedentes. Desenvolvido com React Native para iOS e Android.',
+      technologies: ['React Native', 'Firebase', 'JavaScript', 'UX/UI'],
+      image: 'https://placehold.co/400x250/f5f5f5/999999?text=DoeFood',
+      repositories: [
+        { label: 'Backend', url: 'https://github.com/WebCrafters-ZL/doefood-back' },
+        { label: 'Frontend', url: 'https://github.com/WebCrafters-ZL/doefood-front' },
+      ],
+    },
+    {
+      semester: '5º Semestre',
+      name: 'RecicleAqui 2.0',
+      description: 'Versão cloud do RecicleAqui com arquitetura em AWS. Desenvolvido com Kotlin e React Native.',
+      technologies: ['Kotlin', 'React Native', 'AWS', 'Arquitetura Cloud'],
+      image: 'https://placehold.co/400x250/f5f5f5/999999?text=RecicleAqui+2.0',
+      repositories: [
+        { label: 'Backend', url: 'https://github.com/WebCrafters-ZL/recicleaqui-20-back' },
+        { label: 'Client', url: 'https://github.com/WebCrafters-ZL/recicleaqui-20-client' },
+        { label: 'Admin', url: 'https://github.com/WebCrafters-ZL/recicleaqui-20-admin' },
+      ],
+    },
+    {
+      semester: '6º Semestre',
+      name: 'Gatekeeper',
+      description: 'Projeto final com Kotlin Multiplatform (KMP) e Firebase. Sistema integrado para múltiplas plataformas.',
+      technologies: ['Kotlin', 'KMP', 'Firebase', 'Multiplatform'],
+      image: 'https://placehold.co/400x250/f5f5f5/999999?text=Gatekeeper',
+      repositories: [
+        { label: 'KMP', url: 'https://github.com/WebCrafters-ZL/gatekeeper-kmp' },
+      ],
+    },
+  ]
+
+  return (
+    <div className="min-h-screen bg-[radial-gradient(circle_at_top,_#ffffff,_#f5f5f2_72%)] text-gray-900">
+      {/* Header */}
+      <header className="border-b border-gray-200/80 bg-white/75 backdrop-blur-sm">
+        <div className="mx-auto max-w-6xl px-4 py-14 md:py-16">
+          <div className="rounded-[2rem] border border-gray-200/70 bg-white/80 p-6 shadow-[0_20px_60px_rgba(15,23,42,0.06)] md:p-10">
+            <div className="grid gap-8 md:gap-12 md:grid-cols-[160px_1fr] lg:grid-cols-[200px_minmax(0,1fr)_300px] lg:items-center">
+              {/* Foto de perfil */}
+              <div className="flex justify-center md:justify-start">
+                <img
+                  src={caioPerfil}
+                  alt="Caio Cesar Silva Pena"
+                  className="h-40 w-40 rounded-full border-4 border-white object-cover shadow-[0_18px_40px_rgba(0,0,0,0.12)] md:h-48 md:w-48 lg:h-56 lg:w-56"
+                />
+              </div>
+
+              {/* Dados pessoais */}
+              <div className="text-center md:text-left">
+                <h1 className="mb-4 text-3xl font-semibold tracking-tight text-gray-900 whitespace-nowrap md:text-4xl lg:text-5xl">
+                  Caio Cesar Silva Pena
+                </h1>
+                <p className="mb-4 text-sm leading-6 text-gray-600 md:text-base md:max-w-lg">
+                  Desenvolvedor de Software Full Stack com foco em produtos digitais, interfaces responsivas e integração entre frontend, backend e mobile.
+                </p>
+
+                <div className="mb-5 flex flex-wrap justify-center gap-1.5 md:justify-start md:gap-2">
+                  <span className="rounded-full border border-gray-200 bg-gray-50 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.22em] text-gray-700">
+                    Frontend
+                  </span>
+                  <span className="rounded-full border border-gray-200 bg-gray-50 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.22em] text-gray-700">
+                    Backend
+                  </span>
+                  <span className="rounded-full border border-gray-200 bg-gray-50 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.22em] text-gray-700">
+                    Mobile
+                  </span>
+                  <span className="rounded-full border border-gray-200 bg-gray-50 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.22em] text-gray-700">
+                    Cloud
+                  </span>
+                </div>
+
+                <div className="grid gap-3 text-sm text-gray-600 grid-cols-3 md:grid-cols-3">
+                  <div className="rounded-2xl border border-gray-200 bg-white px-4 py-3">
+                    <span className="block text-xs font-semibold uppercase tracking-[0.28em] text-gray-500">Curso</span>
+                    <span className="mt-1 block text-xs md:text-sm font-medium text-gray-900">Desenvolvimento de Software Multiplataforma</span>
+                  </div>
+                  <div className="rounded-2xl border border-gray-200 bg-white px-4 py-3">
+                    <span className="block text-xs font-semibold uppercase tracking-[0.28em] text-gray-500">Faculdade</span>
+                    <span className="mt-1 block text-xs md:text-sm font-medium text-gray-900">FATEC ZL</span>
+                  </div>
+                  <div className="rounded-2xl border border-gray-200 bg-white px-4 py-3">
+                    <span className="block text-xs font-semibold uppercase tracking-[0.28em] text-gray-500">Período</span>
+                    <span className="mt-1 block text-xs md:text-sm font-medium text-gray-900">6 semestres • 2026</span>
+                  </div>
+                </div>
+
+                <div className="mt-5 flex flex-col items-center gap-3 md:flex-row md:justify-start">
+                  <a
+                    href="https://github.com/caiocesardev"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-gray-50 px-4 py-2 text-xs md:text-sm font-semibold text-gray-800 transition-colors hover:border-gray-300 hover:bg-gray-100"
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                      className="h-4 w-4"
+                      fill="currentColor"
+                    >
+                      <path d="M12 .5C5.649.5.5 5.65.5 12.006c0 5.085 3.292 9.395 7.863 10.926.574.106.784-.25.784-.556 0-.274-.01-1-.016-1.963-3.2.695-3.873-1.55-3.873-1.55-.523-1.327-1.276-1.68-1.276-1.68-1.043-.713.08-.7.08-.7 1.154.082 1.761 1.18 1.761 1.18 1.025 1.76 2.688 1.252 3.34.958.103-.744.402-1.252.73-1.54-2.553-.292-5.237-1.278-5.237-5.686 0-1.256.448-2.282 1.181-3.086-.12-.292-.512-1.466.112-3.057 0 0 .964-.31 3.16 1.18a10.89 10.89 0 0 1 2.877-.387c.976.005 1.958.132 2.878.387 2.195-1.49 3.158-1.18 3.158-1.18.626 1.591.233 2.765.114 3.057.734.804 1.18 1.83 1.18 3.086 0 4.42-2.689 5.39-5.25 5.676.413.357.782 1.06.782 2.137 0 1.543-.014 2.785-.014 3.162 0 .308.207.667.792.554C20.211 21.398 23.5 17.09 23.5 12.005 23.5 5.65 18.35.5 12 .5Z" />
+                    </svg>
+                    GitHub
+                  </a>
+                  <a
+                    href="https://www.linkedin.com/in/caio-cesarr/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-gray-50 px-4 py-2 text-xs md:text-sm font-semibold text-gray-800 transition-colors hover:border-gray-300 hover:bg-gray-100"
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                      className="h-4 w-4"
+                      fill="currentColor"
+                    >
+                      <path d="M4.98 3.5C4.98 4.88 3.88 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5ZM.18 8.06H4.8V23.5H.18V8.06ZM8.45 8.06h4.42v2.11h.06c.62-1.18 2.13-2.42 4.39-2.42 4.7 0 5.57 3.09 5.57 7.11V23.5h-4.62v-6.89c0-1.64-.03-3.75-2.28-3.75-2.28 0-2.63 1.78-2.63 3.63v7.01H8.45V8.06Z" />
+                    </svg>
+                    LinkedIn
+                  </a>
+                </div>
+
+                <div className="mt-4 flex justify-center md:justify-start">
+                  <span className="inline-block text-sm text-gray-500">
+                    <span className="font-semibold text-gray-900">Idiomas:</span> Português • Inglês
+                  </span>
+                </div>
+              </div>
+
+              {/* Resumo executivo */}
+              <aside className="rounded-[1.75rem] border border-gray-200 bg-gray-50 p-6 text-center shadow-[0_10px_30px_rgba(15,23,42,0.04)] md:hidden lg:block lg:text-left">
+                <p className="mb-3 text-xs font-semibold uppercase tracking-[0.3em] text-gray-500">
+                  Resumo
+                </p>
+                <p className="text-sm leading-6 text-gray-700">
+                  Perfil orientado a entrega, com atuação em produtos acadêmicos completos e foco em solução, clareza visual e organização técnica.
+                </p>
+                <div className="mt-6 space-y-3">
+                  <div>
+                    <span className="block text-xs font-semibold uppercase tracking-[0.28em] text-gray-500">Experiência</span>
+                    <span className="mt-1 block text-xs font-medium text-gray-900">6 semestres integrados</span>
+                  </div>
+                  <div>
+                    <span className="block text-xs font-semibold uppercase tracking-[0.28em] text-gray-500">Foco</span>
+                    <span className="mt-1 block text-xs font-medium text-gray-900">Interface e arquitetura</span>
+                  </div>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* Projetos */}
+      <main className="mx-auto max-w-6xl px-4 py-16">
+        <div className="mb-12 max-w-2xl">
+          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.3em] text-gray-500">
+            Seleção de trabalhos
+          </p>
+          <h2 className="mb-3 text-3xl font-semibold tracking-tight text-gray-900 md:text-4xl">
+            Meus Projetos
+          </h2>
+          <p className="text-base leading-7 text-gray-600">
+            Confira os principais projetos que desenvolvei durante meu curso na FATEC
+          </p>
+        </div>
+
+        {/* Grid de projetos */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {projects.map((project, idx) => (
+            <ProjectCard key={idx} project={project} />
+          ))}
+        </div>
+      </main>
+
+      {/* Footer */}
+      <footer className="bg-gray-100 border-t border-gray-200 mt-16">
+        <div className="max-w-6xl mx-auto px-4 py-8 text-center text-gray-600 text-sm">
+          <p>© 2026 Caio Cesar Silva Pena</p>
+        </div>
+      </footer>
+    </div>
+  )
+}
+
+export default App
