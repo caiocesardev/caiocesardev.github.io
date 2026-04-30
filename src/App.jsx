@@ -10,6 +10,7 @@ import linuxUnhatched from './assets/certifications/linux-unhatched-cisco.png'
 
 function App() {
   const [selectedProject, setSelectedProject] = useState(null)
+  const [selectedCertificate, setSelectedCertificate] = useState(null)
 
   const certifications = [
     {
@@ -142,13 +143,14 @@ function App() {
   ]
 
   useEffect(() => {
-    if (!selectedProject) {
+    if (!selectedProject && !selectedCertificate) {
       return undefined
     }
 
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
         setSelectedProject(null)
+        setSelectedCertificate(null)
       }
     }
 
@@ -157,7 +159,7 @@ function App() {
     return () => {
       window.removeEventListener('keydown', handleKeyDown)
     }
-  }, [selectedProject])
+  }, [selectedProject, selectedCertificate])
 
   return (
     <div className="min-h-screen bg-[radial-gradient(circle_at_top,_#ffffff,_#f5f5f2_72%)] text-gray-900">
@@ -339,7 +341,7 @@ function App() {
             Formação Complementar
           </h2>
           <p className="text-base leading-7 text-gray-600">
-            Certificações e qualificações complementares de produtores especializados
+            Certificações e qualificações complementares
           </p>
         </div>
 
@@ -382,7 +384,16 @@ function App() {
               .map((cert, idx) => (
                 <div
                   key={idx}
-                  className="group flex flex-col items-center justify-center rounded-[1.5rem] border border-gray-200 bg-white p-4 transition-all hover:border-gray-300 hover:shadow-[0_12px_24px_rgba(15,23,42,0.08)]"
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => setSelectedCertificate(cert)}
+                  onKeyDown={(event) => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                      event.preventDefault()
+                      setSelectedCertificate(cert)
+                    }
+                  }}
+                  className="group flex cursor-pointer flex-col items-center justify-center rounded-[1.5rem] border border-gray-200 bg-white p-4 transition-all hover:border-gray-300 hover:shadow-[0_12px_24px_rgba(15,23,42,0.08)]"
                 >
                   <div className="relative mb-3 h-32 w-full overflow-hidden rounded-lg bg-gray-100">
                     <img
@@ -399,6 +410,61 @@ function App() {
           </div>
         </div>
       </section>
+
+      {selectedCertificate && (
+        <div
+          className="modal-backdrop-in fixed inset-0 z-50 flex items-center justify-center bg-gray-950/50 px-4 py-6 backdrop-blur-sm"
+          onClick={() => setSelectedCertificate(null)}
+          role="presentation"
+        >
+          <div
+            className="modal-panel-in w-full max-w-5xl overflow-hidden rounded-[2rem] bg-white shadow-[0_30px_80px_rgba(0,0,0,0.25)]"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="certificate-modal-title"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-4 border-b border-gray-200 px-6 py-5 sm:px-8">
+              <div>
+                <h3 id="certificate-modal-title" className="text-xl font-semibold text-gray-900 sm:text-2xl">
+                  {selectedCertificate.name}
+                </h3>
+                <p className="mt-1 text-sm text-gray-600">
+                  {selectedCertificate.issuer} • {selectedCertificate.date}
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setSelectedCertificate(null)}
+                className="group inline-flex h-10 w-10 items-center justify-center rounded-full border border-gray-200 bg-gray-50 text-gray-700 transition-all duration-200 hover:-translate-y-0.5 hover:border-gray-300 hover:bg-gray-900 hover:text-white"
+                aria-label="Fechar certificado"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  className="h-4 w-4 transition-transform duration-200 group-hover:rotate-90"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                >
+                  <path d="M6 6 18 18" />
+                  <path d="M18 6 6 18" />
+                </svg>
+              </button>
+            </div>
+
+            <div className="max-h-[75vh] overflow-auto bg-gray-50 p-4 sm:p-6">
+              <img
+                src={selectedCertificate.image}
+                alt={selectedCertificate.name}
+                className="mx-auto h-auto w-full rounded-xl border border-gray-200 bg-white object-contain"
+              />
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Footer */}
       <footer className="bg-gray-100 border-t border-gray-200 mt-16">
