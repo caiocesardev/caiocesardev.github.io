@@ -1,14 +1,19 @@
+import { useEffect, useState } from 'react'
 import ProjectCard from './components/ProjectCard'
+import ProjectModal from './components/ProjectModal'
 import './App.css'
 import caioPerfil from './assets/caioperfil.jpeg'
 
 function App() {
+  const [selectedProject, setSelectedProject] = useState(null)
+
   const projects = [
     {
       semester: '1º Semestre',
       name: 'Streetwise',
-      description: 'Projeto web com foco em interfaces responsivas. Aplicação que demonstra conhecimentos fundamentais em desenvolvimento web.',
-      technologies: ['HTML', 'CSS', 'JavaScript', 'Responsividade'],
+      description: 'Site institucional do estúdio Streetwise Tattoo, com foco em identidade visual, apresentação dos serviços e presença online.',
+      technologies: ['HTML', 'CSS', 'JavaScript', 'Bootstrap'],
+      contribution: 'Atuação em todas as etapas do projeto, do levantamento inicial à implementação visual, com ajustes de layout, tipografia, responsividade e refinamento de componentes.',
       image: 'https://placehold.co/400x250/f5f5f5/999999?text=Streetwise',
       repositories: [
         { label: 'Web', url: 'https://github.com/WebCrafters-ZL/streetwise-web' },
@@ -19,8 +24,9 @@ function App() {
     {
       semester: '2º Semestre',
       name: 'RecicleAqui V1',
-      description: 'Sistema de gestão de lixo eletrônico desenvolvido em Java. Aplicação desktop com banco de dados relacional.',
-      technologies: ['Java', 'Swing', 'MySQL', 'JDBC'],
+      description: 'Sistema web para gerenciamento de clientes, usuários e processos de reciclagem, com foco em operações e administração.',
+      technologies: ['Node.js', 'Express', 'Express-Handlebars', 'Express-Session', 'Body-Parser', 'MySQL2', 'Sequelize', 'Nodemailer', 'Moment'],
+      contribution: 'Participação em todas as etapas da solução, incluindo definição das rotas, estrutura das views, refinamentos de autenticação, ajustes na área administrativa e estabilização da base do projeto.',
       image: 'https://placehold.co/400x250/f5f5f5/999999?text=RecicleAqui+V1',
       repositories: [
         { label: 'Repositório', url: 'https://github.com/WebCrafters-ZL/recicleaqui' },
@@ -29,8 +35,9 @@ function App() {
     {
       semester: '3º Semestre',
       name: 'AcademiTrack',
-      description: 'Plataforma fullstack para monitoramento de treinos. Desenvolvida com Node.js no backend e React no frontend.',
-      technologies: ['Node.js', 'React', 'Express', 'MongoDB'],
+      description: 'Aplicação acadêmica com API para autenticação, cadastro de alunos e relatórios, acompanhada de interface web para consulta e acompanhamento.',
+      technologies: ['Node.js', 'Express', 'MongoDB', 'Mongoose', 'JWT', 'bcryptjs', 'React', 'React Router', 'Axios', 'Bootstrap', 'Jest'],
+      contribution: 'Atuação no planejamento, estruturação da API, organização de modelos e rotas, além de apoio à interface web com foco em responsividade e acessibilidade.',
       image: 'https://placehold.co/400x250/f5f5f5/999999?text=AcademiTrack',
       repositories: [
         { label: 'Backend', url: 'https://github.com/WebCrafters-ZL/academitrack-back' },
@@ -40,8 +47,9 @@ function App() {
     {
       semester: '4º Semestre',
       name: 'DoeFood',
-      description: 'Aplicativo mobile para doação de alimentos excedentes. Desenvolvido com React Native para iOS e Android.',
-      technologies: ['React Native', 'Firebase', 'JavaScript', 'UX/UI'],
+      description: 'Plataforma para conectar doadores e organizações no combate à insegurança alimentar, com backend e interface web modernos.',
+      technologies: ['Node.js', 'Express', 'Firebase Cloud Firestore', 'Firebase Authentication', 'React', 'TypeScript', 'Vite', 'Axios', 'Styled Components'],
+      contribution: 'Participação em todas as etapas do projeto, com refinamento da arquitetura, integração com Firebase, regras de autenticação, validações e evolução da experiência do usuário.',
       image: 'https://placehold.co/400x250/f5f5f5/999999?text=DoeFood',
       repositories: [
         { label: 'Backend', url: 'https://github.com/WebCrafters-ZL/doefood-back' },
@@ -51,8 +59,9 @@ function App() {
     {
       semester: '5º Semestre',
       name: 'RecicleAqui 2.0',
-      description: 'Versão cloud do RecicleAqui com arquitetura em AWS. Desenvolvido com Kotlin e React Native.',
-      technologies: ['Kotlin', 'React Native', 'AWS', 'Arquitetura Cloud'],
+      description: 'Evolução da plataforma com backend, app cliente e painel administrativo, cobrindo operação, usuários e histórico da solução.',
+      technologies: ['Node.js', 'Express', 'Prisma', 'PostgreSQL', 'JWT', 'Bcrypt', 'Nodemailer', 'Helmet', 'Winston', 'React Native', 'Expo', 'TypeScript', 'React Router Dom', 'CSS Modules', 'Prettier'],
+      contribution: 'Atuação em todas as etapas da evolução da plataforma, com ajustes na API, recursos do app cliente, painel administrativo e melhorias de operação, segurança e navegação.',
       image: 'https://placehold.co/400x250/f5f5f5/999999?text=RecicleAqui+2.0',
       repositories: [
         { label: 'Backend', url: 'https://github.com/WebCrafters-ZL/recicleaqui-20-back' },
@@ -63,14 +72,33 @@ function App() {
     {
       semester: '6º Semestre',
       name: 'Gatekeeper',
-      description: 'Projeto final com Kotlin Multiplatform (KMP) e Firebase. Sistema integrado para múltiplas plataformas.',
+      description: 'Projeto em fase inicial de desenvolvimento com Kotlin Multiplatform (KMP) e Firebase, voltado para integração entre múltiplas plataformas.',
       technologies: ['Kotlin', 'KMP', 'Firebase', 'Multiplatform'],
+      contribution: 'Atuação na etapa inicial do projeto, com apoio na definição da arquitetura multiplataforma, organização da base técnica e integração inicial com Firebase.',
       image: 'https://placehold.co/400x250/f5f5f5/999999?text=Gatekeeper',
       repositories: [
         { label: 'KMP', url: 'https://github.com/WebCrafters-ZL/gatekeeper-kmp' },
       ],
     },
   ]
+
+  useEffect(() => {
+    if (!selectedProject) {
+      return undefined
+    }
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setSelectedProject(null)
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [selectedProject])
 
   return (
     <div className="min-h-screen bg-[radial-gradient(circle_at_top,_#ffffff,_#f5f5f2_72%)] text-gray-900">
@@ -93,22 +121,22 @@ function App() {
                 <h1 className="mb-4 text-3xl font-semibold tracking-tight text-gray-900 whitespace-nowrap md:text-4xl lg:text-5xl">
                   Caio Cesar Silva Pena
                 </h1>
-                <p className="mb-4 text-sm leading-6 text-gray-600 md:text-base md:max-w-lg">
-                  Desenvolvedor de Software Full Stack com foco em produtos digitais, interfaces responsivas e integração entre frontend, backend e mobile.
+                <p className="mb-4 text-sm leading-6 text-gray-600 md:text-base md:max-w-xl">
+                  Desenvolvedor de Software Full Stack com atuação em todas as etapas dos projetos, da concepção à entrega, unindo visão de produto, implementação técnica e refinamento de experiência.
                 </p>
 
                 <div className="mb-5 flex flex-wrap justify-center gap-1.5 md:justify-start md:gap-2">
                   <span className="rounded-full border border-gray-200 bg-gray-50 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.22em] text-gray-700">
-                    Frontend
+                    Visão de produto
                   </span>
                   <span className="rounded-full border border-gray-200 bg-gray-50 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.22em] text-gray-700">
-                    Backend
+                    Execução full stack
                   </span>
                   <span className="rounded-full border border-gray-200 bg-gray-50 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.22em] text-gray-700">
-                    Mobile
+                    Interfaces
                   </span>
                   <span className="rounded-full border border-gray-200 bg-gray-50 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.22em] text-gray-700">
-                    Cloud
+                    Entrega ponta a ponta
                   </span>
                 </div>
 
@@ -163,8 +191,25 @@ function App() {
                 </div>
 
                 <div className="mt-4 flex justify-center md:justify-start">
-                  <span className="inline-block text-sm text-gray-500">
-                    <span className="font-semibold text-gray-900">Idiomas:</span> Português • Inglês
+                  <span className="inline-flex items-center gap-2 text-sm text-gray-500">
+                    <span className="font-semibold text-gray-900">Idiomas:</span>
+                    <span className="inline-flex items-center gap-1">
+                      <svg aria-hidden="true" viewBox="0 0 24 16" className="h-3.5 w-5 rounded-sm overflow-hidden shadow-sm">
+                        <rect width="24" height="16" fill="#009b3a" />
+                        <path d="M12 1.4 21 8 12 14.6 3 8Z" fill="#ffdf00" />
+                        <circle cx="12" cy="8" r="3.2" fill="#002776" />
+                      </svg>
+                      <span>Português</span>
+                    </span>
+                    <span>•</span>
+                    <span className="inline-flex items-center gap-1">
+                      <svg aria-hidden="true" viewBox="0 0 24 16" className="h-3.5 w-5 rounded-sm overflow-hidden shadow-sm">
+                        <rect width="24" height="16" fill="#fff" />
+                        <path d="M0 1h24v1.23H0zm0 2.46h24v1.23H0zm0 2.46h24v1.23H0zm0 2.46h24v1.23H0zm0 2.46h24v1.23H0zm0 2.46h24v1.23H0z" fill="#b22234" />
+                        <rect width="10.2" height="8.6" fill="#3c3b6e" />
+                      </svg>
+                      <span>Inglês</span>
+                    </span>
                   </span>
                 </div>
               </div>
@@ -172,19 +217,19 @@ function App() {
               {/* Resumo executivo */}
               <aside className="rounded-[1.75rem] border border-gray-200 bg-gray-50 p-6 text-center shadow-[0_10px_30px_rgba(15,23,42,0.04)] md:hidden lg:block lg:text-left">
                 <p className="mb-3 text-xs font-semibold uppercase tracking-[0.3em] text-gray-500">
-                  Resumo
+                  Resumo profissional
                 </p>
                 <p className="text-sm leading-6 text-gray-700">
-                  Perfil orientado a entrega, com atuação em produtos acadêmicos completos e foco em solução, clareza visual e organização técnica.
+                  Atuação consistente em projetos acadêmicos completos, foco em organização técnica, solução de problemas e entrega de interfaces funcionais.
                 </p>
                 <div className="mt-6 space-y-3">
                   <div>
-                    <span className="block text-xs font-semibold uppercase tracking-[0.28em] text-gray-500">Experiência</span>
-                    <span className="mt-1 block text-xs font-medium text-gray-900">6 semestres integrados</span>
+                    <span className="block text-xs font-semibold uppercase tracking-[0.28em] text-gray-500">Contribuição</span>
+                    <span className="mt-1 block text-xs font-medium text-gray-900">Do planejamento à implementação</span>
                   </div>
                   <div>
                     <span className="block text-xs font-semibold uppercase tracking-[0.28em] text-gray-500">Foco</span>
-                    <span className="mt-1 block text-xs font-medium text-gray-900">Interface e arquitetura</span>
+                    <span className="mt-1 block text-xs font-medium text-gray-900">Produto, arquitetura e experiência</span>
                   </div>
                 </div>
               </aside>
@@ -210,10 +255,20 @@ function App() {
         {/* Grid de projetos */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {projects.map((project, idx) => (
-            <ProjectCard key={idx} project={project} />
+            <ProjectCard
+              key={idx}
+              project={project}
+              onOpenDetails={() => setSelectedProject(project)}
+            />
           ))}
         </div>
       </main>
+
+      <ProjectModal
+        project={selectedProject}
+        isOpen={Boolean(selectedProject)}
+        onClose={() => setSelectedProject(null)}
+      />
 
       {/* Footer */}
       <footer className="bg-gray-100 border-t border-gray-200 mt-16">
